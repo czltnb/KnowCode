@@ -58,6 +58,8 @@ python3.12 -m venv .venv
 
 模型用 `remember` 记录、用 `recall` 查询，你用 `/know` 查看。账本是项目里的 `.knowcode/knowledge.jsonl`，可以提交到 git 和团队共享。指纹只能说明代码没变，不能证明当初的结论是对的。
 
+用 Flask、Click、HTTPX 的历史版本评测 1,192 条知识：664 条变更全部识别，528 条未变更的保留了 517 条（97.9%）。方法和局限见 [benchmarks](benchmarks/README.md)。
+
 ### 2. 时光机：文件和对话一起撤销
 
 `/undo` 撤销最近一次提问：被 `write`、`edit` 改过的文件恢复原样，对话回到提问之前，提问文字回到输入框。文件之后若被别的程序改过，会先问你，不会直接覆盖。`bash` 命令造成的改动不在撤销范围内。
